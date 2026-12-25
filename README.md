@@ -1,5 +1,7 @@
 ![Oncilla Midnight • schemadelta](docs/header.svg)
 
+**[Interactive sample report](https://oncillaa.github.io/schemadelta/index.html)** · **[Download release v1.0.0](https://github.com/Oncillaa/schemadelta/releases/tag/v1.0.0)** · [CI tests](https://github.com/Oncillaa/schemadelta/actions/workflows/test.yml)
+
 # SchemaDelta
 
 **See what changed between SQLite releases — without looking at the rows.**
