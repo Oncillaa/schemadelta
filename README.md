@@ -1,3 +1,5 @@
+![Oncilla Midnight • schemadelta](docs/header.svg)
+
 # SchemaDelta
 
 **See what changed between SQLite releases — without looking at the rows.**
@@ -19,6 +21,14 @@ No database writes, external services, runtime packages or generated migration S
 The report displays object names and change categories, not row values, raw
 SQL definitions, literal defaults, hashes or absolute file paths.
 
+## Visual review
+
+![SchemaDelta reporting changes from two real disposable SQLite snapshots](docs/screenshot.png)
+
+[Mobile screenshot](docs/screenshot-mobile.png) · [Download the standalone HTML demo](docs/demo-report.html)
+
+Severity filters, the summary counters and change records reflect the actual computed comparison. The screenshot is generated from the included synthetic SQLite demo; no user records or raw SQL are embedded. The self-contained HTML works offline, has no external assets, and does not reopen either database. Identifiers remain visible and may be sensitive, so review before sharing.
+
 ## Quick start
 
 Requirements: Python 3.11+ with SQLite 3.37+ (`python -c "import sqlite3; print(sqlite3.sqlite_version)"`).
@@ -27,7 +37,9 @@ Run the included disposable demo from the checkout; no setup:
 
 ```sh
 python -m examples.demo
+python -m examples.demo --format html > demo-report.html
 ```
+Open `demo-report.html` in a browser. The HTML report uses the same comparison and severity gate as the command line; the synthetic demo does not gate its exit status.
 
 Compare your own **closed, checkpointed offline snapshots**, not live DBs:
 
@@ -35,6 +47,7 @@ Compare your own **closed, checkpointed offline snapshots**, not live DBs:
 python -m schemadelta before.db after.db --format markdown
 python -m schemadelta before.db after.db --fail-on review
 python -m schemadelta before.db after.db --format json > schema-report.json
+python -m schemadelta before.db after.db --format html --fail-on none > schema-report.html
 ```
 
 `python -m pip install .` optionally installs the `schemadelta` command.

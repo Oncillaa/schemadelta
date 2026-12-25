@@ -1,3 +1,5 @@
+![Oncilla Midnight • schemadelta](docs/header.svg)
+
 # SchemaDelta
 
 **Что поменялось в структуре SQLite, без просмотра пользовательских записей.**
@@ -8,13 +10,23 @@
 
 [English](README.md) · [Пример отчёта](examples/demo-report.md) · [MIT](LICENSE)
 
+## Визуальный отчёт
+
+![SchemaDelta сравнивает два реальных временных снимка SQLite](docs/screenshot.png)
+
+[Мобильный вид](docs/screenshot-mobile.png) · [Готовый HTML-пример для скачивания](docs/demo-report.html)
+
+Счётчики, фильтры критичности и перечень изменений показывают результаты настоящего сравнения. Скриншот сделан на вымышленных базах из примера. HTML не содержит пользовательские записи и SQL, не открывает базу заново, работает без сети и внешних ресурсов. Идентификаторы объектов могут быть чувствительными — проверяй перед передачей.
+
 ## Быстрый старт
 
 Python 3.11+ со SQLite 3.37+. Из каталога проекта:
 
 ```sh
 python -m examples.demo
+python -m examples.demo --format html > demo-report.html
 ```
+Открой `demo-report.html` в браузере. В обычной команде формат HTML использует те же результаты и коды выхода; демонстрация сама не выставляет код по критичности.
 
 Пример создаёт и удаляет только временные демонстрационные базы.
 Для своих баз используй закрытые, заранее подготовленные снимки без WAL/журналов:
@@ -23,6 +35,7 @@ python -m examples.demo
 python -m schemadelta before.db after.db --format markdown
 python -m schemadelta before.db after.db --fail-on review
 python -m schemadelta before.db after.db --format json > schema-report.json
+python -m schemadelta before.db after.db --format html --fail-on none > schema-report.html
 ```
 
 Команда `python -m pip install .` при необходимости установит `schemadelta` в PATH.

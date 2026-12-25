@@ -86,6 +86,29 @@ class SchemaTests(unittest.TestCase):
             self.assertNotIn("SECRET_", result_text)
             self.assertNotIn("CHECK_", result_text)
 
+    def test_html_report_matches_metadata_and_escapes_identifiers(self):
+        self.db(self.before, "CREATE TABLE a(x TEXT DEFAULT 'DUMMY_LITERAL_ONE'); INSERT INTO a VALUES ('DUMMY_ROW_ONE');")
+        self.db(self.after, 'CREATE TABLE "<script>alert(1)</script>" (x TEXT DEFAULT \'DUMMY_LITERAL_TWO\');')
+        html = self.cli(self.before, self.after, "--format", "html")
+        self.assertEqual(html.returncode, 1)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", html.stdout)
+        self.assertNotIn("<script>", html.stdout)
+        for marker in ("DUMMY_LITERAL_", "DUMMY_ROW_", str(self.before), str(self.after)):
+            self.assertNotIn(marker, html.stdout)
+        self.assertIn("default-src 'none'", html.stdout)
+        self.assertIn("RESULT: BREAKING", html.stdout)
+        self.assertIn("table removed", html.stdout)
+        self.assertIn("table added", html.stdout)
+        self.assertEqual(self.cli(self.before, self.after, "--format", "html", "--fail-on", "none").returncode, 0)
+
+    def test_html_report_equal_schema_has_no_changes(self):
+        self.db(self.before, "CREATE TABLE a(x); INSERT INTO a VALUES ('DUMMY_ROW_ONE');")
+        self.db(self.after, "CREATE TABLE a(x); INSERT INTO a VALUES ('DUMMY_ROW_TWO');")
+        html = self.cli(self.before, self.after, "--format", "html")
+        self.assertEqual(html.returncode, 0)
+        self.assertIn("No differences found", html.stdout)
+        self.assertNotIn("DUMMY_ROW_", html.stdout)
+
     def test_removing_required_column_default_breaks_omitted_insert(self):
         old = "CREATE TABLE a(id INTEGER PRIMARY KEY, label TEXT NOT NULL DEFAULT 'x');"
         self.db(self.before, old)

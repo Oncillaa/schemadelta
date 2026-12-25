@@ -8,6 +8,7 @@ from pathlib import Path
 from . import __version__
 from .diff import SEVERITY, compare, json_report, markdown_report
 from .snapshot import SchemaError, snapshot
+from .report_html import html_report
 
 GATE = {"change": 1, "review": 2, "breaking": 3, "none": 4}
 
@@ -20,7 +21,7 @@ def main(argv=None):
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
-    parser.add_argument("--format", choices=("json", "markdown"), default="json")
+    parser.add_argument("--format", choices=("json", "markdown", "html"), default="json")
     parser.add_argument("--fail-on", choices=tuple(GATE), default="breaking",
                         help="report severity that returns exit 1 (default: breaking)")
     options = parser.parse_args(argv)
@@ -31,7 +32,7 @@ def main(argv=None):
         reason = str(error) if isinstance(error, SchemaError) else "unable to read/parse SQLite metadata"
         print(f"schemadelta: {reason}", file=sys.stderr)
         return 2
-    sys.stdout.write(markdown_report(result) if options.format == "markdown" else json_report(result))
+    sys.stdout.write({"markdown": markdown_report, "json": json_report, "html": html_report}[options.format](result))
     return int(SEVERITY.get(result["result"], 0) >= GATE[options.fail_on])
 
 

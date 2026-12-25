@@ -1,10 +1,12 @@
 """Generate a sample report using only disposable synthetic databases."""
 
+import argparse
 import sqlite3
 import tempfile
 from pathlib import Path
 
-from schemadelta.diff import compare, markdown_report
+from schemadelta.diff import compare, markdown_report, json_report
+from schemadelta.report_html import html_report
 from schemadelta.snapshot import snapshot
 
 OLD = """
@@ -18,7 +20,10 @@ CREATE TABLE folders(id INTEGER PRIMARY KEY, name TEXT NOT NULL);
 """
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Compare disposable synthetic databases")
+    parser.add_argument("--format", choices=("html", "json", "markdown"), default="markdown")
+    options = parser.parse_args(argv)
     with tempfile.TemporaryDirectory(prefix="schemadelta-demo-") as temp:
         before, after = Path(temp) / "before.db", Path(temp) / "after.db"
         for path, statements in ((before, OLD), (after, NEW)):
@@ -27,7 +32,8 @@ def main():
                 conn.executescript(statements)
             finally:
                 conn.close()
-        print(markdown_report(compare(snapshot(before), snapshot(after))), end="")
+        render = {"markdown": markdown_report, "json": json_report, "html": html_report}[options.format]
+        print(render(compare(snapshot(before), snapshot(after))), end="")
 
 
 if __name__ == "__main__":
