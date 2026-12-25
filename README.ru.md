@@ -1,4 +1,4 @@
-![Oncilla Midnight • schemadelta](docs/header.svg)
+![SchemaDelta — Oncilla Digital Archive, illustrative cover](docs/brand/cover.jpg)
 
 **[Интерактивный демонстрационный отчёт](https://oncillaa.github.io/schemadelta/index.html)** · **[Скачать релиз v1.0.0](https://github.com/Oncillaa/schemadelta/releases/tag/v1.0.0)** · [Автоматические тесты](https://github.com/Oncillaa/schemadelta/actions/workflows/test.yml)
 
