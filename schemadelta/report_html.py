@@ -4,7 +4,7 @@ from html import escape
 
 CSS = r"""
 * { box-sizing: border-box; }
-:root { color-scheme: dark; --background:#090d15; --panel:#101927; --panel2:#0e1520; --line:#243248; --text:#e7edf7; --muted:#91a5bf; --blue:#79b8ff; --accent:#59a5fa; --green:#77dabb; --amber:#f6cb83; --red:#ff9eac; --mono:ui-monospace, SFMono-Regular, Consolas, monospace; }
+:root { color-scheme: dark; --background: #0a1119; --panel: #0f1923; --panel2: #0b1520; --line: #344d59; --text: #edf4f5; --muted: #bbcbd1; --blue: #a4d6e0; --accent: #a4d6e0; --green:#77dabb; --amber: #e8bc83; --red:#ff9eac; --mono:ui-monospace, SFMono-Regular, Consolas, monospace; }
 body { margin:0; color:var(--text); background:var(--background); font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
 .top { min-height:70px; border-bottom:1px solid var(--line); padding:0 clamp(16px,5vw,68px); display:flex; align-items:center; justify-content:space-between; gap:16px; background:#0b111c; }
 .brand { display:flex; align-items:center; gap:12px; font-size:17px; font-weight:750; letter-spacing:-.3px; white-space:nowrap; }
@@ -53,8 +53,25 @@ h1 { margin:10px 0 7px; font-size:clamp(34px,4.2vw,53px); font-weight:690; lette
 .foot { color:var(--muted); margin-top:17px; padding:0 2px; font-size:11.5px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px; }
 .foot strong { color:var(--blue); letter-spacing:.3px; font-weight:650; }
 @media (max-width:680px) { .top{padding:0 14px;min-height:60px;} main{padding:24px 12px 24px;} h1{letter-spacing:-1.2px;} .subtitle{font-size:13px;} .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:20px 0 14px;} .stat{min-height:91px;padding:12px;} .stat-value{font-size:28px;} .status{gap:10px;padding:12px;margin-bottom:16px;} .tablehead{display:none;} .card-head,.filterbar{padding:12px;} .row{grid-template-columns:1fr 1fr;padding:12px;gap:8px 12px;} .row strong,.cell-title,.cell-sub{font-size:13px;} .row .identity{grid-column:span 2;} .row .secondary{font-size:11px;} .row .chip{align-self:start;} .row .mobile-label:before{content:attr(data-label) ": "; color:var(--muted); font:10px/1.2 var(--mono); text-transform:uppercase;} .badge{font-size:9px;} }
-@media print { :root{color-scheme:light;--text:#142033;--muted:#465a73;--line:#c8d2df;--panel:#f3f6fa;--panel2:white;--background:white;--blue:#245890;} .top{background:white;} .filterbar,.filter{display:none;} .row{display:grid!important;break-inside:avoid;} .status{background:#e8f0fa;} }
+@media print { :root{color-scheme:light;--text: #edf4f5;--muted: #bbcbd1;--line: #344d59;--panel: #0f1923;--panel2:white;--background:white;--blue: #a4d6e0;} .top{background:white;} .filterbar,.filter{display:none;} .row{display:grid!important;break-inside:avoid;} .status{background:#e8f0fa;} }
 
+
+/* ONCILLA / Night Lab */
+@media screen {
+  html { isolation: isolate; background: #0a1119; }
+  body { background: transparent; }
+  header.top, header:not(.hero), .top {
+    background: rgba(9, 17, 26, .91);
+    border-color: #344d59;
+  }
+  h1 { color: #edf4f5; font-weight: 780; letter-spacing: -.045em; }
+  .eyebrow, .kicker { color: #a4d6e0; }
+  :focus-visible { outline: 2px solid #d5faff; outline-offset: 3px; }
+}
+
+@media screen {
+  html { background: linear-gradient(135deg, #0a1119 30%, #112530) fixed; }
+}
 """
 
 
